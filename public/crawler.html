@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crawler Jobs — Multi-Agent Web Crawler</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a class="brand" href="/crawler.html">⚡ MultiAgent Crawler</a>
+  <a href="/crawler.html" class="active">Jobs</a>
+  <a href="/status.html">Status</a>
+  <a href="/search.html">Search</a>
+</nav>
+
+<div class="container">
+  <h1>Crawler Jobs</h1>
+
+  <div class="card">
+    <h2>Start a New Crawl</h2>
+    <div id="flash"></div>
+    <div class="form-group">
+      <label>Seed URLs (one per line)</label>
+      <textarea id="seeds" placeholder="https://example.com&#10;https://wikipedia.org"></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Max Depth (k)</label>
+        <input type="number" id="depth" value="2" min="0" max="10">
+      </div>
+      <div class="form-group">
+        <label>Workers</label>
+        <input type="number" id="workers" value="10" min="1" max="100">
+      </div>
+      <div class="form-group">
+        <label>Rate (req/s/domain)</label>
+        <input type="number" id="rate" value="2" step="0.5" min="0.1" max="50">
+      </div>
+      <div class="form-group">
+        <label>Queue Capacity</label>
+        <input type="number" id="qcap" value="500" min="10">
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="startCrawl()">▶ Start Crawl</button>
+  </div>
+
+  <div class="card">
+    <h2>Active &amp; Past Jobs</h2>
+    <div id="jobs-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Seeds</th><th>Depth</th><th>Workers</th>
+            <th>Status</th><th>Started</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="jobs-body">
+          <tr><td colspan="7" class="empty-state" style="border:none">
+            No jobs yet — start a crawl above.
+          </td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="crawler.js"></script>
+</body>
+</html>

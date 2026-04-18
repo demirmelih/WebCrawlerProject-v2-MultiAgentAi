@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search — Multi-Agent Web Crawler</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a class="brand" href="/crawler.html">⚡ MultiAgent Crawler</a>
+  <a href="/crawler.html">Jobs</a>
+  <a href="/status.html">Status</a>
+  <a href="/search.html" class="active">Search</a>
+</nav>
+
+<div class="container">
+  <h1>Search Index</h1>
+  <div class="card">
+    <div class="search-bar">
+      <input type="text" id="q" placeholder="Search crawled pages…" autocomplete="off" autofocus>
+    </div>
+    <div id="info" style="margin-top:12px;font-size:13px;color:#64748b;min-height:20px"></div>
+    <div class="result-list" id="results" style="margin-top:8px">
+      <div class="empty-state">
+        <div class="icon">🔍</div>
+        <div>Type a query above to search the index</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="search.js"></script>
+</body>
+</html>

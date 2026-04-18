@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Status — Multi-Agent Web Crawler</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a class="brand" href="/crawler.html">⚡ MultiAgent Crawler</a>
+  <a href="/crawler.html">Jobs</a>
+  <a href="/status.html" class="active">Status</a>
+  <a href="/search.html">Search</a>
+</nav>
+
+<div class="container">
+  <h1>Live Status</h1>
+
+  <div class="card" style="display:flex;align-items:center;gap:16px;padding:16px 24px;flex-wrap:wrap">
+    <div style="display:flex;align-items:center;gap:10px">
+      <label style="margin:0;text-transform:none;font-size:13px">Job:</label>
+      <select id="job-select" style="width:auto;min-width:220px" onchange="onJobChange()">
+        <option value="">— select a job —</option>
+      </select>
+    </div>
+    <button id="stop-btn" class="btn btn-sm btn-danger" onclick="stopCurrentJob()" style="display:none">&#9632; Stop Job</button>
+    <div style="margin-left:auto;font-size:13px;color:#94a3b8;display:flex;align-items:center;gap:6px">
+      Back-pressure <span id="bp-dot"></span>
+      <span id="bp-label" style="font-size:11px;color:#64748b">OK</span>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-value" id="s-processed">—</div><div class="stat-label">Processed</div></div>
+    <div class="stat-card"><div class="stat-value" id="s-errors">—</div><div class="stat-label">Errors</div></div>
+    <div class="stat-card"><div class="stat-value" id="s-queue">—</div><div class="stat-label">Queue Depth</div></div>
+    <div class="stat-card"><div class="stat-value" id="s-workers">—</div><div class="stat-label">Active Workers</div></div>
+    <div class="stat-card"><div class="stat-value" id="s-visited">—</div><div class="stat-label">Visited</div></div>
+    <div class="stat-card"><div class="stat-value" id="s-indexed">—</div><div class="stat-label">Indexed</div></div>
+    <div class="stat-card"><div class="stat-value" id="s-status" style="font-size:14px;padding-top:6px">—</div><div class="stat-label">Status</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Live Logs</h2>
+    <div class="log-terminal" id="log-term">
+      <div class="log-line" style="color:#475569">Select a job above to stream logs…</div>
+    </div>
+  </div>
+</div>
+
+<script src="status.js"></script>
+</body>
+</html>
